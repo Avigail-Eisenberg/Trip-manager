@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="he">
+<head>
+    <meta charset="UTF-8">
+    <title>Trip Manager</title>
+    <link rel="stylesheet" href="ui.css">
+</head>
+<body>
+
+    <div id="loginPage">
+        <h1>Trip manager system</h1>
+        <input type="text" id="teacherId" placeholder="pleas enter you ID number">
+        <button onclick="login()">Log in</button>
+        <p id="loginMessage"></p>
+    </div>
+
+    <div id="dashboard" style="display:none;">
+        <h2 id="menuTitle"></h2>
+        <h2> Menu</h2>
+
+        <button onclick="showSection('studentForm')">Register student</button>
+        <button onclick="showSection('teacherForm')">Register teacher </button>
+        <button onclick="getClassStudents()">My students</button>
+        <button onclick="getLocationById()">Search location by ID number</button>
+        <button onclick="getLocationsByClass()">Search location by class</button>
+        <button onclick="getAllRegistered()">Show All Registered</button>
+        <div id="map"></div>
+        <div id="content"></div>
+    </div>
+
+    <div id="studentForm" style="display:none;">
+        <h3>Regiter student </h3>
+        <input type="text" id="studentFirstName" placeholder="Firest Name ">
+        <input type="text" id="studentLastName" placeholder="Last name">
+        <input type="text" id="studentId" placeholder="ID number">
+        <input type="number" id="studentClass" placeholder="Class number">
+        <button onclick="registerStudent()">save</button>
+    </div>
+
+    <div id="teacherForm" style="display:none;">
+        <h3>Register teacher</h3>
+        <input type="text" id="teacherFirstName" placeholder="Firest Name ">
+        <input type="text" id="teacherLastName" placeholder="Last name">
+        <input type="text" id="newTeacherId" placeholder="ID number">
+        <input type="number" id="teacherClass" placeholder="Class number">
+        <button onclick="registerTeacher()">save</button>
+    </div>
+
+    <script src="tripManager.js"></script>
+   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    
+</body>
+</html>
